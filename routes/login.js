@@ -67,6 +67,29 @@ router.post('/login_user', async (req, res, next) => {
     })
 })
 
+router.post('/logout_user', async (req, res, next) => {
+    console.log('Logout User Page')
+    const refreshToken = req.cookies?.refreshToken
+
+    if (!refreshToken) {
+        return res.status(401).json({ isSuccess: false, message: 'Refresh token is missing' })
+    }
+
+    connection_utils.removeSession(refreshToken)
+    .then(isSuccess => {
+        if (isSuccess) {
+            res.clearCookie('accessToken', { path: '/' })
+            res.clearCookie('refreshToken', { path: '/' })
+            res.json({ isSuccess: true })
+        } else {
+            res.status(401).json({ isSuccess: false, message: 'Failed to remove session' })
+        }
+    })
+    .catch(err => {
+        return next(err)
+    })
+})
+
 router.use((err, req, res, next) => {
     console.log('Error: ' + err)
     res.status(500).json({ isSuccess: false, message: err.message || 'Internal Server Error' })

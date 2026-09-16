@@ -220,6 +220,30 @@ async function addSession(user, refreshToken, sessionUUID) {
     return isSuccess
 }
 
+async function removeSession(refreshToken) {
+    let isSuccess = true
+    let sessionId = null;
+    jwt.verify(refreshToken, config.secret_key_jwt, (err, decoded) => {
+        if (err) {
+            return null
+        }
+        sessionId = decoded.sessionId
+    });
+    const client = await pool.connect()
+    const query = {
+        text: 'UPDATE Sessions SET Revoked_at = NOW() WHERE Session_Id = $1',
+        values: [sessionId]
+    }
+    try {
+        await client.query(query)
+    } catch (err) {
+        isSuccess = false
+        console.log('Error removing session' + err)
+    }
+    client.release()
+    return isSuccess
+}
+
 async function checkUserAccess(accessToken) {
     let userName = null
     let user = null
@@ -311,6 +335,6 @@ async function isProductinStock(productIdList) {
     return result.rows.length > 0 ? true : false
 }
 
-const connection_utils = { getProductsByType, getProductsByPriceRange, getProductsByProductId, getProductsByProductName, getLoginUser, createTokens, addSession, refreshToken, isProductinStock, getProducts, getProductHistoryByUserId, checkIfExistNewUser, addProducts, addNewUser, decreaseStock, addStock, checkUserAccess }
+const connection_utils = { getProductsByType, getProductsByPriceRange, getProductsByProductId, getProductsByProductName, getLoginUser, createTokens, addSession, removeSession, refreshToken, isProductinStock, getProducts, getProductHistoryByUserId, checkIfExistNewUser, addProducts, addNewUser, decreaseStock, addStock, checkUserAccess }
 
 export default connection_utils
