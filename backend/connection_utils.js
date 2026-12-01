@@ -265,7 +265,7 @@ async function refreshToken(refreshToken) {
         }
         sessionId = decoded.sessionId
     });
-    console.log('Session ID:', sessionId)
+    // console.log('Session ID:', sessionId)
     if (!sessionId) return null
     const client = await pool.connect()
     const query = {

@@ -27,6 +27,8 @@
   "homepage": "https://github.com/S7veN-hub/ApiProductos#readme",
   "dependencies": {
     "bcrypt": "6.0.0",
+    "cookie-parser": "1.4.7",
+    "dotenv": "17.4.2",
     "express": "5.2.1",
     "jsonwebtoken": "9.0.3",
     "nodemon": "3.1.14",
