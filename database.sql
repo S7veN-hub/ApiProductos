@@ -1,6 +1,24 @@
 create database apiproductos;
 
+/**
+ * Queries:
+ *
+ * select product.product_id as product_id, product.name as name, product.image as image, product_detail.price as price, product_detail.discount as discount, product_detail.stock as stock, product_detail.currency as currency, product_detail.description as description, product.product_type as type from product inner join product_detail on product_detail.product_detail_id = product.product_detail_id;
+ *
+ */
+
 \c apiproductos;
+
+create table Price (
+    Price_ID int Generated Always as Identity Primary Key,
+    Description varchar(255),
+    Price decimal(10, 2) not null,
+    Discount decimal(10, 2),
+    Currency char(3) not null,
+    Product_ID int,
+    Price_Type varchar(255),
+    Foreign Key (Product_ID) references Product(Product_ID)
+);
 
 create table Product_Detail (
     Product_Detail_ID int Generated Always as Identity Primary Key,
@@ -16,6 +34,7 @@ create table Product (
     Name varchar(255) not null,
     Image varchar(255) not null,
     Product_Detail_ID int,
+    Product_Type varchar(255),
     Foreign Key (Product_Detail_ID) references Product_Detail(Product_Detail_ID)
 );
 

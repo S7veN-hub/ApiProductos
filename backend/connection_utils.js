@@ -105,11 +105,11 @@ async function addProducts(productList) {
         if (Array.isArray(productList)) {
             for (const product of productList) {
                 if (filterProductFields(product)) {
-                    const query = {
+                    const productDetailQuery = {
                         text: 'INSERT INTO Product_Detail (Description, Price, Discount, Stock, Currency) VALUES ($1, $2, $3, $4, $5) RETURNING product_detail_id',
                         values: [product.description, product.price, product.discount, product.stock, product.currency]
                     }
-                    const result = await client.query(query)
+                    const result = await client.query(productDetailQuery)
                     const productDetailId = result.rows[0].product_detail_id
                     const productQuery = {
                         text: 'INSERT INTO Product (Name, Image, Product_Type, Product_Detail_ID) VALUES ($1, $2, $3, $4)',
