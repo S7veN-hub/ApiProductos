@@ -69,6 +69,17 @@ async function getProductsByProductId(type, productId) {
     return result.rows
 }
 
+async function getProductsByProductIdList(productIdList) {
+    const client = await pool.connect()
+    const query = {
+        text: config.select_fields_products + ' FROM product INNER JOIN product_detail ON product.product_detail_id = product_detail.product_detail_id WHERE product.product_id = ANY($1)',
+        values: [productIdList]
+    }
+    const result = await client.query(query)
+    client.release()
+    return result.rows
+}
+
 async function getProductsByProductName(productName, offset) {
     const client = await pool.connect()
     const query = {
@@ -335,6 +346,6 @@ async function isProductinStock(productIdList) {
     return result.rows.length > 0 ? true : false
 }
 
-const connection_utils = { getProductsByType, getProductsByPriceRange, getProductsByProductId, getProductsByProductName, getLoginUser, createTokens, addSession, removeSession, refreshToken, isProductinStock, getProducts, getProductHistoryByUserId, checkIfExistNewUser, addProducts, addNewUser, decreaseStock, addStock, checkUserAccess }
+const connection_utils = { getProductsByType, getProductsByPriceRange, getProductsByProductId, getProductsByProductIdList, getProductsByProductName, getLoginUser, createTokens, addSession, removeSession, refreshToken, isProductinStock, getProducts, getProductHistoryByUserId, checkIfExistNewUser, addProducts, addNewUser, decreaseStock, addStock, checkUserAccess }
 
 export default connection_utils
