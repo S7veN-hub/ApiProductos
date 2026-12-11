@@ -41,6 +41,22 @@ router.get('/', (req, res, next) => {
     })
 })
 
+router.post('/get_products_to_cart', (req, res, next) => {
+    console.log('Products to cart Page')
+    const productIdList = req.body.productIdList
+
+    if (!productIdList || !Array.isArray(productIdList)) {
+        return res.status(400).json({ isSuccess: false, message: 'Invalid productIdList' })
+    }
+
+    connection_utils.getProductsByProductIdList(productIdList)
+    .then((data) => {
+        res.json({ isSuccess: true, data: data })
+    }).catch((err) => {
+        return next(err)
+    })
+})
+
 router.get('/search_product', (req, res, next) => {
     console.log('Products by searching product name Page')
     let offset = general_utils.calculateOffset(req.query.numberPage)
