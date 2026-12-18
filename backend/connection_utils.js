@@ -136,9 +136,35 @@ async function addProducts(productList) {
     } catch (err) {
         isSuccess = false
         await client.query('ROLLBACK')
-        console.log('Error adding products' + err)
+        console.log('Error adding products ' + err)
     }
     await client.query('COMMIT')
+    client.release()
+    return isSuccess
+}
+
+async function addPrices(priceList) {
+    const client = await pool.connect()
+    let isSuccess = true
+    try {
+        if (Array.isArray(priceList)) {
+            for (const price of priceList) {
+                if (filterPriceFields(price)) {
+                    const query = {
+                        text: 'INSERT INTO Price (Description, Price, Discount, Currency, Product_id, Price_type) VALUES ($1, $2, $3, $4, $5, $6)',
+                        values: [price.description, price.price, price.discount, price.currency, price.product_id, price.price_type]
+                    }
+                    await client.query(query)
+                } else {
+                    isSuccess = false
+                    break
+                }
+            }
+        }
+    } catch (err) {
+        isSuccess = false
+        console.log('Error adding new proce: ' + err)
+    }
     client.release()
     return isSuccess
 }
@@ -157,7 +183,7 @@ async function addNewUser(newUser) {
         result = await client.query(query)
     } catch (err) {
         isSuccess = false
-        console.log('Error adding new user' + err)
+        console.log('Error adding new user ' + err)
     }
     client.release()
     return isSuccess
@@ -320,6 +346,14 @@ async function checkIfExistNewUser(email, name) {
 function filterProductFields(product) {
     let isSuccess = true
     if (!product.name || !product.image || !product.type || !product.price || !product.currency) {
+        isSuccess = false
+    }
+    return isSuccess
+}
+
+function filterPriceFields(price) {
+    let isSuccess = true
+    if (!price.description || !price.price || !price.discount || !price.currency || !price.product_id || !price.price_type) {
         isSuccess = false
     }
     return isSuccess
