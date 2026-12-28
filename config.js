@@ -15,7 +15,8 @@ const config = {
     access_control_allow_origin: process.env.ACCESS_CONTROL_ALLOW_ORIGIN,
     apiURL: process.env.API_URL,
     secret_key_jwt: process.env.SECRETKEY_JWT,
-    secret_key_stripe: process.env.SECRETKEY_STRIPE
+    secret_key_stripe: process.env.SECRETKEY_STRIPE,
+    database_url: process.env.DATABASE_URL
 }
 
 export default config
