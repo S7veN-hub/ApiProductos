@@ -1,5 +1,5 @@
 import { pool } from '../connection/connection.js'
-import bcrypt from 'bcrypt'
+import bcrypt from 'bcryptjs'
 import config from '../config.js'
 import jwt from 'jsonwebtoken'
 import { text } from 'express'
