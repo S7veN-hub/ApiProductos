@@ -44,8 +44,8 @@ router.post('/login_user', async (req, res, next) => {
                         if (!isSuccess) {
                             return res.status(401).json({ isSuccess: false, message: 'Failed to create a new session for user' })
                         }
-                        res.cookie('accessToken', tokens.accessToken, { httpOnly: true, sameSite: 'none', secure: true, path: '/' })
-                        res.cookie('refreshToken', tokens.refreshToken, { httpOnly: true, sameSite: 'none', secure: true, path: '/' })
+                        res.cookie('accessToken', tokens.accessToken, { httpOnly: true, sameSite: 'none', secure: true, path: '/', domain: req.hostname })
+                        res.cookie('refreshToken', tokens.refreshToken, { httpOnly: true, sameSite: 'none', secure: true, path: '/', domain: req.hostname })
                         res.json({ isSuccess: true, data: data })
                     })
                     .catch(err => {
@@ -78,8 +78,8 @@ router.post('/logout_user', async (req, res, next) => {
     connection_utils.removeSession(refreshToken)
     .then(isSuccess => {
         if (isSuccess) {
-            res.clearCookie('accessToken', { path: '/' })
-            res.clearCookie('refreshToken', { path: '/' })
+            res.clearCookie('accessToken', { httpOnly: true, sameSite: 'none', secure: true, path: '/', domain: req.hostname })
+            res.clearCookie('refreshToken', { httpOnly: true, sameSite: 'none', secure: true, path: '/', domain: req.hostname })
             res.json({ isSuccess: true })
         } else {
             res.status(401).json({ isSuccess: false, message: 'Failed to remove session' })
